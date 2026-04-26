@@ -1,0 +1,28 @@
+using UnityEngine;
+
+public abstract class PaddleController : MonoBehaviour, ICollidable
+{
+    [SerializeField] protected float speed = 10f;
+    protected Rigidbody2D rb;
+
+    protected virtual void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    protected virtual void Update()
+    {
+        float move = GetMovementInput();
+        rb.velocity = new Vector2(0, move * speed);
+    }
+
+    // ABSTRACT → must be implemented
+    protected abstract float GetMovementInput();
+
+    // Interface method
+    public virtual void OnHit(Collision2D collision)
+    {
+        // Optional: visual feedback
+        Debug.Log(gameObject.name + " was hit!");
+    }
+}
